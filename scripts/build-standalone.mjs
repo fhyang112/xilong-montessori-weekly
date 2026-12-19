@@ -30,7 +30,7 @@ for (const file of fs.readdirSync(imagesDir)) {
     fs.copyFileSync(srcPath, dstPath);
   }
   const b64 = fs.readFileSync(dstPath).toString('base64');
-  imageMap[`/images/${file}`] = `data:image/jpeg;base64,${b64}`;
+  imageMap[`./images/${file}`] = `data:image/jpeg;base64,${b64}`;
 }
 
 // 2. 读取 Vite 打包后的 CSS 与 JS

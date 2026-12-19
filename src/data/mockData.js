@@ -83,21 +83,21 @@ export const PARENT_WEEKS = {
     photos: [
       {
         id: 'p51-1',
-        src: '/images/pouring-water.jpg',
+        src: './images/pouring-water.jpg',
         fallbackKey: 'pouring',
         tag: '日常生活区 · 双壶倒水',
         caption: '周三上午 09:42 · 双手稳稳控住水壶嘴，眼神一直跟着水流走'
       },
       {
         id: 'p51-2',
-        src: '/images/metal-insets.jpg',
+        src: './images/metal-insets.jpg',
         fallbackKey: 'insets',
         tag: '语言区 · 金属嵌板',
         caption: '周四上午 10:15 · 左手按稳粉框，右手三指握笔沿圆边慢慢描线'
       },
       {
         id: 'p51-3',
-        src: '/images/sponge-cleanup.jpg',
+        src: './images/sponge-cleanup.jpg',
         fallbackKey: 'sponge',
         tag: '自我纠错',
         caption: '周三上午 09:46 · 洒了几滴水在托盘上，自己安静拿海绵一点点吸干'
@@ -155,21 +155,21 @@ export const PARENT_WEEKS = {
     photos: [
       {
         id: 'p47-1',
-        src: '/images/pink-tower.jpg',
+        src: './images/pink-tower.jpg',
         fallbackKey: 'pink-tower',
         tag: '感官区 · 粉红塔',
         caption: '周二上午 09:30 · 把十块木块一块块抱到工作毯上，按大小慢慢对齐'
       },
       {
         id: 'p47-2',
-        src: '/images/cylinder-blocks.jpg',
+        src: './images/cylinder-blocks.jpg',
         fallbackKey: 'cylinders',
         tag: '感官区 · 插座圆柱体',
         caption: '周四上午 10:08 · 三指捏着小木钮反复试了三次，找到严丝合缝的洞口'
       },
       {
         id: 'p47-3',
-        src: '/images/sandpaper-letters.jpg',
+        src: './images/sandpaper-letters.jpg',
         fallbackKey: 'sandpaper',
         tag: '秩序感建立',
         caption: '周五上午 09:50 · 工作结束主动把工作毯卷齐放回原位'
@@ -232,7 +232,7 @@ export const SIMULATED_VOICE_SAMPLES = [
 export const SIMULATED_BATCH_PHOTOS = [
   {
     id: 'bp-1',
-    src: '/images/pouring-water.jpg',
+    src: './images/pouring-water.jpg',
     fallbackKey: 'pouring',
     childName: '陈乐乐',
     area: '双壶倒水',
@@ -241,7 +241,7 @@ export const SIMULATED_BATCH_PHOTOS = [
   },
   {
     id: 'bp-2',
-    src: '/images/metal-insets.jpg',
+    src: './images/metal-insets.jpg',
     fallbackKey: 'insets',
     childName: '陈乐乐',
     area: '金属嵌板',
@@ -250,7 +250,7 @@ export const SIMULATED_BATCH_PHOTOS = [
   },
   {
     id: 'bp-3',
-    src: '/images/sponge-cleanup.jpg',
+    src: './images/sponge-cleanup.jpg',
     fallbackKey: 'sponge',
     childName: '陈乐乐',
     area: '海绵纠错',
@@ -259,7 +259,7 @@ export const SIMULATED_BATCH_PHOTOS = [
   },
   {
     id: 'bp-4',
-    src: '/images/pink-tower.jpg',
+    src: './images/pink-tower.jpg',
     fallbackKey: 'pink-tower',
     childName: '张子轩',
     area: '粉红塔',
@@ -268,7 +268,7 @@ export const SIMULATED_BATCH_PHOTOS = [
   },
   {
     id: 'bp-5',
-    src: '/images/cylinder-blocks.jpg',
+    src: './images/cylinder-blocks.jpg',
     fallbackKey: 'cylinders',
     childName: '周朵朵',
     area: '插座圆柱体',
@@ -277,7 +277,7 @@ export const SIMULATED_BATCH_PHOTOS = [
   },
   {
     id: 'bp-6',
-    src: '/images/sandpaper-letters.jpg',
+    src: './images/sandpaper-letters.jpg',
     fallbackKey: 'sandpaper',
     childName: '未采纳',
     area: '闭眼 · 轻微晃动',
@@ -301,9 +301,9 @@ export const INITIAL_REVIEW_DRAFTS = [
     weekendTip:
       '周末吃饭时，可以放心让他自己用小水壶给全家人倒水，哪怕倒慢一点、洒两滴也先忍住别代劳，把抹布放旁边就行。',
     photos: [
-      { id: 'd-lele-1', src: '/images/pouring-water.jpg', fallbackKey: 'pouring', label: '双壶倒水', selected: true },
-      { id: 'd-lele-2', src: '/images/metal-insets.jpg', fallbackKey: 'insets', label: '金属嵌板', selected: true },
-      { id: 'd-lele-3', src: '/images/sponge-cleanup.jpg', fallbackKey: 'sponge', label: '海绵纠错', selected: true }
+      { id: 'd-lele-1', src: './images/pouring-water.jpg', fallbackKey: 'pouring', label: '双壶倒水', selected: true },
+      { id: 'd-lele-2', src: './images/metal-insets.jpg', fallbackKey: 'insets', label: '金属嵌板', selected: true },
+      { id: 'd-lele-3', src: './images/sponge-cleanup.jpg', fallbackKey: 'sponge', label: '海绵纠错', selected: true }
     ]
   },
   {
@@ -320,8 +320,8 @@ export const INITIAL_REVIEW_DRAFTS = [
     weekendTip:
       '周末搭积木或收拾碗碟时，可以少给指令，让他自己试着从大到小叠放，搭好后安静欣赏他的排列方式就好。',
     photos: [
-      { id: 'd-zx-1', src: '/images/pink-tower.jpg', fallbackKey: 'pink-tower', label: '粉红塔', selected: true },
-      { id: 'd-zx-2', src: '/images/cylinder-blocks.jpg', fallbackKey: 'cylinders', label: '感官对比', selected: false }
+      { id: 'd-zx-1', src: './images/pink-tower.jpg', fallbackKey: 'pink-tower', label: '粉红塔', selected: true },
+      { id: 'd-zx-2', src: './images/cylinder-blocks.jpg', fallbackKey: 'cylinders', label: '感官对比', selected: false }
     ]
   },
   {
@@ -337,8 +337,8 @@ export const INITIAL_REVIEW_DRAFTS = [
     weekendTip:
       '家里叠小毛巾或收被角时可以请朵朵当小帮手，她最近很享受把东西理顺、照看身边人的过程。',
     photos: [
-      { id: 'd-dd-1', src: '/images/cylinder-blocks.jpg', fallbackKey: 'cylinders', label: '插座圆柱体', selected: true },
-      { id: 'd-dd-2', src: '/images/pouring-water.jpg', fallbackKey: 'pouring', label: '日常收纳', selected: true }
+      { id: 'd-dd-1', src: './images/cylinder-blocks.jpg', fallbackKey: 'cylinders', label: '插座圆柱体', selected: true },
+      { id: 'd-dd-2', src: './images/pouring-water.jpg', fallbackKey: 'pouring', label: '日常收纳', selected: true }
     ]
   }
 ];
@@ -358,7 +358,7 @@ export const SUPPLEMENT_XIAOYU_DRAFT = {
   weekendTip:
     '周末亲子共读时，不必刻意考她认字，顺着封面大字轻轻指读给她听，满足她最近对声音和笔画联结的好奇心就好。',
   photos: [
-    { id: 'd-xy-1', src: '/images/sandpaper-letters.jpg', fallbackKey: 'sandpaper', label: '砂纸字母板', selected: true },
-    { id: 'd-xy-2', src: '/images/metal-insets.jpg', fallbackKey: 'insets', label: '语言区工作', selected: false }
+    { id: 'd-xy-1', src: './images/sandpaper-letters.jpg', fallbackKey: 'sandpaper', label: '砂纸字母板', selected: true },
+    { id: 'd-xy-2', src: './images/metal-insets.jpg', fallbackKey: 'insets', label: '语言区工作', selected: false }
   ]
 };

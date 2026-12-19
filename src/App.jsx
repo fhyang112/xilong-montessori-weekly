@@ -24,9 +24,26 @@ function parseObservationSegments(text) {
     );
 }
 
+function getInitialParams() {
+  if (typeof window === 'undefined') {
+    return { role: 'parent', tab: 'capture', pure: false };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const roleParam = params.get('role');
+  const tabParam = params.get('tab');
+  const pureParam = params.get('pure');
+  return {
+    role: roleParam === 'teacher' ? 'teacher' : 'parent',
+    tab: tabParam === 'review' ? 'review' : 'capture',
+    pure: pureParam === '1' || pureParam === 'true'
+  };
+}
+
 export default function App() {
-  // 顶部角色切换：parent | teacher
-  const [role, setRole] = useState('parent');
+  const initial = getInitialParams();
+  // 顶部角色切换：parent | teacher（支持通过 ?role=teacher / ?role=parent&pure=1 转发直达）
+  const [role, setRole] = useState(initial.role);
+  const pureMode = initial.pure;
 
   // 家长端状态
   const [weeksData, setWeeksData] = useState(PARENT_WEEKS);
@@ -35,7 +52,7 @@ export default function App() {
   const [posterOpen, setPosterOpen] = useState(false);
 
   // 老师端状态
-  const [teacherTab, setTeacherTab] = useState('capture');
+  const [teacherTab, setTeacherTab] = useState(initial.tab);
   const [voiceNotes, setVoiceNotes] = useState(INITIAL_VOICE_NOTES);
   const [uploadedPhotos, setUploadedPhotos] = useState([]);
   const [duplicateAlert, setDuplicateAlert] = useState(true);
@@ -156,6 +173,7 @@ export default function App() {
   return (
     <WeChatShell
       role={role}
+      pureMode={pureMode}
       onRoleChange={(nextRole) => {
         setRole(nextRole);
         setEncyclopediaItem(null);
