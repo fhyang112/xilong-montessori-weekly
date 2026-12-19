@@ -35,7 +35,7 @@ export default function WeChatShell({
           <button
             type="button"
             onClick={() => onRoleChange('parent')}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[12.5px] font-medium whitespace-nowrap transition-all duration-200 ${
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[12.5px] font-medium whitespace-nowrap transition-all duration-200 focus:outline-none ${
               role === 'parent'
                 ? 'bg-[#5B7A68] text-white shadow-sm'
                 : 'text-[#626962] hover:bg-[#FAF8F5] hover:text-[#2E322E]'
@@ -48,7 +48,7 @@ export default function WeChatShell({
           <button
             type="button"
             onClick={() => onRoleChange('teacher')}
-            className={`relative flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[12.5px] font-medium whitespace-nowrap transition-all duration-200 ${
+            className={`relative flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-[12.5px] font-medium whitespace-nowrap transition-all duration-200 focus:outline-none ${
               role === 'teacher'
                 ? 'bg-[#5B7A68] text-white shadow-sm'
                 : 'text-[#626962] hover:bg-[#FAF8F5] hover:text-[#2E322E]'

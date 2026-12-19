@@ -79,21 +79,21 @@ export default function ParentView({
   return (
     <div className="flex-1 flex flex-col relative overflow-hidden bg-[#FAF8F5]">
       {/* 可滚动正文区 */}
-      <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
+      <div className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-28 space-y-4">
         {/* 1. 顶部隐私与周次栏 */}
         <section className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h2 className="text-[19px] font-serif font-semibold text-[#2E322E] tracking-tight">
+                <h2 className="text-[19px] font-serif font-semibold text-[#2E322E] tracking-tight shrink-0">
                   {weekData.childName}
                 </h2>
-                <span className="text-[11px] text-[#626962] bg-white border border-[#E7E2D9] px-2 py-0.5 rounded-full">
+                <span className="text-[11px] text-[#626962] bg-white border border-[#E7E2D9] px-2 py-0.5 rounded-full whitespace-nowrap">
                   {weekData.className}
                 </span>
               </div>
-              <p className="text-[11.5px] text-[#8A908A] mt-0.5">
-                2026年{weekData.shortLabel} · {weekData.dateRange}
+              <p className="text-[11.5px] text-[#8A908A] mt-0.5 whitespace-nowrap">
+                {weekData.shortLabel} · {weekData.dateRange.replace(/^\d{4}\./, '')}
               </p>
             </div>
 
@@ -103,7 +103,7 @@ export default function ParentView({
               onClick={() =>
                 onShowToast('已开启单人加密相册：仅陈乐乐绑定家庭成员可见，禁止外部转发抓取')
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBF0EC] border border-[#5B7A68]/20 text-[#4A6856] text-[10.5px] font-medium hover:bg-[#E1EAE3] transition-colors shrink-0"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EBF0EC] border border-[#5B7A68]/20 text-[#4A6856] text-[10.5px] font-medium hover:bg-[#E1EAE3] transition-colors shrink-0 focus:outline-none"
             >
               <Lock className="w-3 h-3" strokeWidth={2.2} />
               <span>仅本人可见 · 加密相册</span>
@@ -120,7 +120,7 @@ export default function ParentView({
                   key={wId}
                   type="button"
                   onClick={() => onSwitchWeek(wId)}
-                  className={`py-2 px-3 rounded-xl text-[12.5px] font-medium transition-all ${
+                  className={`py-2 px-3 rounded-xl text-[12.5px] font-medium transition-all focus:outline-none ${
                     active
                       ? 'bg-[#5B7A68] text-white shadow-sm'
                       : 'text-[#6D746D] hover:bg-[#FAF8F5]'
@@ -212,7 +212,7 @@ export default function ParentView({
                       key={`${seg.key}-${idx}`}
                       type="button"
                       onClick={() => hasEntry && onOpenEncyclopedia(MONTESSORI_ENCYCLOPEDIA[seg.key])}
-                      className="inline-flex items-center gap-0.5 mx-0.5 font-medium text-[#466151] border-b-[1.5px] border-dashed border-[#C88A55] bg-[#F7EFE7]/75 hover:bg-[#F3E5D5] px-1 rounded-[4px] transition-colors align-baseline"
+                      className="inline-flex items-center gap-0.5 mx-0.5 font-medium text-[#466151] border-b-[1.5px] border-dashed border-[#C88A55] bg-[#F7EFE7]/75 hover:bg-[#F3E5D5] px-1 rounded-[4px] transition-colors align-baseline focus:outline-none"
                     >
                       <span>{seg.content}</span>
                       <BookOpen className="w-3 h-3 text-[#C88A55] inline shrink-0" />
@@ -338,7 +338,7 @@ export default function ParentView({
             <button
               type="button"
               onClick={handleToggleLike}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium border transition-all active:scale-95 ${
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium border transition-all active:scale-95 focus:outline-none ${
                 isLiked
                   ? 'bg-[#FBF1EA] border-[#C88A55]/40 text-[#A56D3D]'
                   : 'bg-[#FAF8F5] border-[#E5E0D7] text-[#626962] hover:border-[#C88A55]/40'
@@ -362,7 +362,7 @@ export default function ParentView({
                   key={qr}
                   type="button"
                   onClick={() => submitReply(qr)}
-                  className="text-left text-[11.5px] text-[#4E5A53] bg-[#FAF8F5] hover:bg-[#EBF0EC] hover:text-[#3D5748] border border-[#EAE5DC] px-2.5 py-1.5 rounded-xl transition-colors leading-snug"
+                  className="text-left text-[11.5px] text-[#4E5A53] bg-[#FAF8F5] hover:bg-[#EBF0EC] hover:text-[#3D5748] border border-[#EAE5DC] px-2.5 py-1.5 rounded-xl transition-colors leading-snug focus:outline-none"
                 >
                   “{qr}”
                 </button>
@@ -382,7 +382,7 @@ export default function ParentView({
             <button
               type="submit"
               disabled={!replyInput.trim()}
-              className="w-9 h-9 rounded-xl bg-[#5B7A68] text-white flex items-center justify-center disabled:opacity-40 hover:bg-[#4C6858] active:scale-95 transition-all shrink-0"
+              className="w-9 h-9 rounded-xl bg-[#5B7A68] text-white flex items-center justify-center disabled:opacity-40 hover:bg-[#4C6858] active:scale-95 transition-all shrink-0 focus:outline-none"
               aria-label="发送回执"
             >
               <Send className="w-4 h-4" />
@@ -418,7 +418,7 @@ export default function ParentView({
         <button
           type="button"
           onClick={onOpenPoster}
-          className="w-full py-3 px-4 rounded-2xl bg-[#5B7A68] hover:bg-[#4D6A59] active:scale-[0.99] text-white shadow-[0_10px_24px_-8px_rgba(91,122,104,0.55)] flex items-center justify-center gap-2 text-[13.5px] font-medium transition-all"
+          className="w-full py-3 px-4 rounded-2xl bg-[#5B7A68] hover:bg-[#4D6A59] active:scale-[0.99] text-white shadow-[0_10px_24px_-8px_rgba(91,122,104,0.55)] flex items-center justify-center gap-2 text-[13.5px] font-medium transition-all focus:outline-none"
         >
           <ImageIcon className="w-4 h-4" />
           <span>一键生成高清晒娃长图</span>

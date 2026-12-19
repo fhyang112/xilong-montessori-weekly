@@ -2,6 +2,21 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  button,
+  [role="button"],
+  [role="tab"] {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:focus,
+  button:focus-visible,
+  [role="button"]:focus,
+  [role="tab"]:focus {
+    outline: none;
+  }
+}
+
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;

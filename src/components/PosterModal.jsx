@@ -41,7 +41,7 @@ export default function PosterModal({ open, weekData, onClose, onSaved }) {
           type="button"
           onClick={onClose}
           aria-label="关闭长图预览"
-          className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors"
+          className="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors focus:outline-none"
         >
           <X className="w-4 h-4 text-white" />
         </button>
@@ -122,17 +122,7 @@ export default function PosterModal({ open, weekData, onClose, onSaved }) {
 
           {/* 周报正文 */}
           <div className="px-5 py-3">
-            <div className="flex flex-wrap gap-1.5 mb-2.5">
-              {weekData.photos.map((p) => (
-                <span
-                  key={p.id}
-                  className="text-[10px] text-[#5B7A68] bg-[#EBF0EC] px-2 py-0.5 rounded-full"
-                >
-                  # {p.tag}
-                </span>
-              ))}
-            </div>
-            <h3 className="text-[16px] font-serif font-semibold text-[#2E322E] leading-snug mb-2.5">
+            <h3 className="text-[15px] font-serif font-semibold text-[#2E322E] leading-snug tracking-tight mb-2.5">
               「{weekData.title}」
             </h3>
             <p className="text-[12.5px] leading-[1.82] text-[#3F453F] text-justify">{fullText}</p>
@@ -195,7 +185,7 @@ export default function PosterModal({ open, weekData, onClose, onSaved }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-4 py-2.5 rounded-xl bg-white/12 text-white/90 text-[13px] font-medium hover:bg-white/20 transition-colors"
+          className="px-4 py-2.5 rounded-xl bg-white/12 text-white/90 text-[13px] font-medium hover:bg-white/20 transition-colors focus:outline-none"
         >
           返回
         </button>
@@ -203,7 +193,7 @@ export default function PosterModal({ open, weekData, onClose, onSaved }) {
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="flex-1 py-2.5 rounded-xl bg-[#5B7A68] hover:bg-[#4F6D5C] text-white text-[13.5px] font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-70"
+          className="flex-1 py-2.5 rounded-xl bg-[#5B7A68] hover:bg-[#4F6D5C] text-white text-[13.5px] font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-70 focus:outline-none"
         >
           {savedDone ? (
             <>

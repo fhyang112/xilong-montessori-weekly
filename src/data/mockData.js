@@ -78,7 +78,7 @@ export const PARENT_WEEKS = {
     className: '蒙氏混龄二班',
     ageText: '4岁2个月',
     teacherName: '林安安',
-    teacherTitle: '混龄二班主班 · AMI 认证',
+    teacherTitle: '主班 · AMI认证',
     teacherInitials: '林',
     photos: [
       {
@@ -150,7 +150,7 @@ export const PARENT_WEEKS = {
     className: '蒙氏混龄二班',
     ageText: '4岁1个月',
     teacherName: '林安安',
-    teacherTitle: '混龄二班主班 · AMI 认证',
+    teacherTitle: '主班 · AMI认证',
     teacherInitials: '林',
     photos: [
       {

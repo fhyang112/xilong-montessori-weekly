@@ -763,8 +763,19 @@ export default function TeacherView({
             </div>
             <button
               type="button"
-              onClick={() => setShowPublishConfirm(true)}
-              className="flex-1 py-2.5 px-3.5 rounded-xl bg-[#5B7A68] hover:bg-[#4D6A59] active:scale-[0.99] text-white text-[12.5px] font-medium flex items-center justify-center gap-1.5 shadow-sm transition-all"
+              aria-disabled={pendingAlertsCount > 0}
+              onClick={() => {
+                if (pendingAlertsCount > 0) {
+                  onShowToast('请先处理上方标黄项，确保不漏发不错发');
+                  return;
+                }
+                setShowPublishConfirm(true);
+              }}
+              className={`flex-1 py-2.5 px-3.5 rounded-xl text-[12.5px] font-medium flex items-center justify-center gap-1.5 transition-all focus:outline-none ${
+                pendingAlertsCount > 0
+                  ? 'bg-[#DFDCD4] text-[#8A8E88] cursor-not-allowed'
+                  : 'bg-[#5B7A68] hover:bg-[#4D6A59] active:scale-[0.99] text-white shadow-sm'
+              }`}
             >
               <Send className="w-3.5 h-3.5" />
               <span>周五 16:00 一键群发给家长</span>
@@ -855,7 +866,7 @@ export default function TeacherView({
         <button
           type="button"
           onClick={() => onTabChange('capture')}
-          className={`py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors ${
+          className={`py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors focus:outline-none ${
             activeTab === 'capture' ? 'text-[#5B7A68]' : 'text-[#8E948E] hover:text-[#5E655E]'
           }`}
         >
@@ -866,7 +877,7 @@ export default function TeacherView({
         <button
           type="button"
           onClick={() => onTabChange('review')}
-          className={`relative py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors ${
+          className={`relative py-1.5 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors focus:outline-none ${
             activeTab === 'review' ? 'text-[#5B7A68]' : 'text-[#8E948E] hover:text-[#5E655E]'
           }`}
         >

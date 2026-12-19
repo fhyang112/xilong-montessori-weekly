@@ -31,7 +31,7 @@ export default function EncyclopediaModal({ item, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="关闭教具百科"
-              className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#E6E1D7] flex items-center justify-center text-[#626962] hover:bg-[#EFECE5] transition-colors"
+              className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#E6E1D7] flex items-center justify-center text-[#626962] hover:bg-[#EFECE5] transition-colors focus:outline-none"
             >
               <X className="w-4 h-4" />
             </button>
@@ -96,7 +96,7 @@ export default function EncyclopediaModal({ item, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-[#5B7A68] text-white text-[13.5px] font-medium hover:bg-[#4E6B5A] active:scale-[0.99] transition-all"
+            className="w-full py-2.5 rounded-xl bg-[#5B7A68] text-white text-[13.5px] font-medium hover:bg-[#4E6B5A] active:scale-[0.99] transition-all focus:outline-none"
           >
             知道了，返回周报
           </button>
