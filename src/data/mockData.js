@@ -228,61 +228,58 @@ export const SIMULATED_VOICE_SAMPLES = [
   }
 ];
 
-// 老师端：点击「模拟上传 6 张班级照」AI 人脸聚类结果
+// 班级小朋友花名册（供老师点选分配照片使用）
+export const CLASS_STUDENTS = ['陈乐乐', '张子轩', '周朵朵', '林小雨'];
+
+// 老师端：点击「模拟上传 6 张班级照」的待分配工作照（一期零人脸识别，由老师快速点选归属）
 export const SIMULATED_BATCH_PHOTOS = [
   {
     id: 'bp-1',
     src: './images/pouring-water.jpg',
     fallbackKey: 'pouring',
-    childName: '陈乐乐',
-    area: '双壶倒水',
-    status: 'matched',
-    confidence: '99%'
+    suggestedChild: '陈乐乐',
+    assignedTo: null, // null | 姓名 | '__skip__'
+    area: '双壶倒水'
   },
   {
     id: 'bp-2',
     src: './images/metal-insets.jpg',
     fallbackKey: 'insets',
-    childName: '陈乐乐',
-    area: '金属嵌板',
-    status: 'matched',
-    confidence: '98%'
+    suggestedChild: '陈乐乐',
+    assignedTo: null,
+    area: '金属嵌板'
   },
   {
     id: 'bp-3',
     src: './images/sponge-cleanup.jpg',
     fallbackKey: 'sponge',
-    childName: '陈乐乐',
-    area: '海绵纠错',
-    status: 'matched',
-    confidence: '97%'
+    suggestedChild: '陈乐乐',
+    assignedTo: null,
+    area: '海绵纠错'
   },
   {
     id: 'bp-4',
     src: './images/pink-tower.jpg',
     fallbackKey: 'pink-tower',
-    childName: '张子轩',
-    area: '粉红塔',
-    status: 'matched',
-    confidence: '96%'
+    suggestedChild: '张子轩',
+    assignedTo: null,
+    area: '粉红塔'
   },
   {
     id: 'bp-5',
     src: './images/cylinder-blocks.jpg',
     fallbackKey: 'cylinders',
-    childName: '周朵朵',
-    area: '插座圆柱体',
-    status: 'matched',
-    confidence: '98%'
+    suggestedChild: '周朵朵',
+    assignedTo: null,
+    area: '插座圆柱体'
   },
   {
     id: 'bp-6',
     src: './images/sandpaper-letters.jpg',
     fallbackKey: 'sandpaper',
-    childName: '未采纳',
-    area: '闭眼 · 轻微晃动',
-    status: 'filtered',
-    confidence: '自动筛除'
+    suggestedChild: '__skip__',
+    assignedTo: null,
+    area: '砂纸字母板'
   }
 ];
 

@@ -151,6 +151,34 @@ export default function App() {
     }
   };
 
+  // 老师端：把在日常录入页手动点选分配好的照片同步带入周五审核草稿
+  const handleSyncAssignedPhotos = (photos) => {
+    const byChild = {};
+    for (const p of photos) {
+      if (!p.assignedTo || p.assignedTo === '__skip__') continue;
+      if (!byChild[p.assignedTo]) byChild[p.assignedTo] = [];
+      byChild[p.assignedTo].push({
+        id: `assigned-${p.id}`,
+        src: p.src,
+        fallbackKey: p.fallbackKey,
+        label: p.area,
+        selected: true
+      });
+    }
+    if (Object.keys(byChild).length === 0) return;
+
+    setDrafts((prev) =>
+      prev.map((draft) => {
+        const matched = byChild[draft.childName];
+        if (!matched || matched.length === 0) return draft;
+        return {
+          ...draft,
+          photos: matched
+        };
+      })
+    );
+  };
+
   // 老师端：一键群发给家长
   const handlePublishAll = (count) => {
     setPublishedInfo({
@@ -216,6 +244,7 @@ export default function App() {
           onAddVoiceNote={(note) => setVoiceNotes((prev) => [note, ...prev])}
           uploadedPhotos={uploadedPhotos}
           onSetUploadedPhotos={setUploadedPhotos}
+          onSyncAssignedPhotos={handleSyncAssignedPhotos}
           duplicateAlert={duplicateAlert}
           onResolveDuplicate={handleResolveDuplicate}
           missingAlert={missingAlert}

@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   Edit3,
   Send,
-  ScanFace,
+  Tag,
   EyeOff,
   Loader2,
   ClipboardList,
@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import MontessoriPhoto from './MontessoriPhoto';
 import {
+  CLASS_STUDENTS,
   SIMULATED_VOICE_SAMPLES,
   SIMULATED_BATCH_PHOTOS,
   SUPPLEMENT_XIAOYU_DRAFT
@@ -31,6 +32,7 @@ export default function TeacherView({
   onAddVoiceNote,
   uploadedPhotos,
   onSetUploadedPhotos,
+  onSyncAssignedPhotos,
   duplicateAlert,
   onResolveDuplicate,
   missingAlert,
@@ -47,7 +49,8 @@ export default function TeacherView({
   const [isRecording, setIsRecording] = useState(false);
   const [sampleCursor, setSampleCursor] = useState(0);
   const [manualText, setManualText] = useState('');
-  const [isClustering, setIsClustering] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [activeBrush, setActiveBrush] = useState(CLASS_STUDENTS[0]);
   const [isGenerating, setIsGenerating] = useState(false);
   const [genStep, setGenStep] = useState(0);
 
@@ -97,20 +100,53 @@ export default function TeacherView({
     onShowToast('观察记录已存入本周素材流');
   };
 
-  // 模拟上传 6 张班级照 + 1 秒人脸聚类
+  // 模拟上传 6 张班级照（一期不上人脸识别，上传后由老师快速点选分配）
   const handleSimulatePhotoUpload = () => {
-    if (isClustering) return;
-    setIsClustering(true);
+    if (isUploading) return;
+    setIsUploading(true);
     setTimeout(() => {
-      onSetUploadedPhotos(SIMULATED_BATCH_PHOTOS);
-      setIsClustering(false);
-      onShowToast('人脸聚类完成：已匹配 5 位小朋友，自动筛除 1 张闭眼废片');
-    }, 1000);
+      onSetUploadedPhotos(SIMULATED_BATCH_PHOTOS.map((p) => ({ ...p, assignedTo: null })));
+      setActiveBrush(CLASS_STUDENTS[0]);
+      setIsUploading(false);
+      onShowToast('已导入 6 张班级照，请先点小朋友名字再点照片快速归类');
+    }, 380);
   };
 
-  // 触发 AI 分拣与周报生成
+  // 点击某张照片归属给当前选中的小朋友（或标记跳过）；再点同一标签则取消
+  const handleAssignPhoto = (photoId) => {
+    onSetUploadedPhotos((prev) =>
+      prev.map((p) => {
+        if (p.id !== photoId) return p;
+        return {
+          ...p,
+          assignedTo: p.assignedTo === activeBrush ? null : activeBrush
+        };
+      })
+    );
+  };
+
+  // 快捷演示：按示例一键归类 6 张照
+  const handleQuickAssignSample = () => {
+    onSetUploadedPhotos((prev) =>
+      prev.map((p) => ({
+        ...p,
+        assignedTo: p.suggestedChild
+      }))
+    );
+    onShowToast('已按示例完成 6 张照片归类，您也可以随时点击任意照片调整');
+  };
+
+  const assignedValidCount = uploadedPhotos.filter(
+    (p) => p.assignedTo && p.assignedTo !== '__skip__'
+  ).length;
+  const handledPhotoCount = uploadedPhotos.filter((p) => Boolean(p.assignedTo)).length;
+
+  // 触发 AI 整理与周报草稿生成
   const handleTriggerGenerate = () => {
     if (isGenerating) return;
+    if (onSyncAssignedPhotos && uploadedPhotos.length > 0) {
+      onSyncAssignedPhotos(uploadedPhotos);
+    }
     setIsGenerating(true);
     setGenStep(1);
     setTimeout(() => setGenStep(2), 550);
@@ -165,7 +201,7 @@ export default function TeacherView({
               <div className="text-right">
                 <p className="text-[11px] text-[#8E948E]">本周已收集</p>
                 <p className="text-[13.5px] font-semibold text-[#2E322E]">
-                  {voiceNotes.length} 段口语 · {uploadedPhotos.filter((p) => p.status === 'matched').length} 张照
+                  {voiceNotes.length} 段口语 · {assignedValidCount} 张已归类
                 </p>
               </div>
             </div>
@@ -288,7 +324,7 @@ export default function TeacherView({
               </div>
             </section>
 
-            {/* 2. 批量传照片 + AI 人脸聚类 */}
+            {/* 2. 批量传照片 + 点选分配（一期零人脸采集） */}
             <section className="bg-white rounded-2xl p-5 border border-[#EDE8DF] shadow-soft space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -297,19 +333,19 @@ export default function TeacherView({
                   </span>
                   <h3 className="text-[14px] font-semibold text-[#2E322E]">批量传照片</h3>
                 </div>
-                <span className="text-[11px] text-[#8E948E]">自动人脸分拣 · 隐私隔离</span>
+                <span className="text-[11px] text-[#8E948E]">点选归属 · 零人脸采集</span>
               </div>
 
               <button
                 type="button"
                 onClick={handleSimulatePhotoUpload}
-                disabled={isClustering}
-                className="w-full py-3 px-4 rounded-xl bg-[#F7EFE7]/85 hover:bg-[#F3E6D8] border border-[#E6D2BC] text-[#6B4A2D] text-[13px] font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-70"
+                disabled={isUploading}
+                className="w-full py-3 px-4 rounded-xl bg-[#F7EFE7]/85 hover:bg-[#F3E6D8] border border-[#E6D2BC] text-[#6B4A2D] text-[13px] font-medium flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-70 focus:outline-none"
               >
-                {isClustering ? (
+                {isUploading ? (
                   <>
-                    <ScanFace className="w-4 h-4 animate-pulse text-[#C88A55]" />
-                    <span>正在进行 AI 人脸聚类与废片质检...</span>
+                    <Loader2 className="w-4 h-4 animate-spin text-[#C88A55]" />
+                    <span>正在导入 6 张班级照...</span>
                   </>
                 ) : (
                   <>
@@ -321,35 +357,101 @@ export default function TeacherView({
                 )}
               </button>
 
-              {/* AI 聚类动画过程态 */}
-              {isClustering && (
-                <div className="rounded-xl bg-[#FAF8F5] border border-[#EAE5DC] p-3.5 flex items-center gap-3 animate-fade-in">
-                  <Loader2 className="w-5 h-5 text-[#5B7A68] animate-spin shrink-0" />
-                  <div className="text-[12px] text-[#4E554E] space-y-0.5">
-                    <p className="font-medium">正在识别 6 张教室照片中的小朋友...</p>
-                    <p className="text-[11px] text-[#8E948E]">自动过滤闭眼、糊片与背影废片</p>
+              {/* 点选分配照片工作区 */}
+              {!isUploading && uploadedPhotos.length > 0 && (
+                <div className="space-y-3 animate-fade-in">
+                  {/* 进度与一键示例归类 */}
+                  <div className="rounded-xl bg-[#EBF0EC]/75 border border-[#5B7A68]/20 px-3 py-2 flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-[11.5px] text-[#3F5B4B] font-medium min-w-0">
+                      <Tag className="w-3.5 h-3.5 text-[#5B7A68] shrink-0" />
+                      <span className="truncate">
+                        已处理 {handledPhotoCount} / {uploadedPhotos.length} 张 · 先选人再点图
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleQuickAssignSample}
+                      className="shrink-0 text-[11px] font-medium text-[#5B7A68] bg-white hover:bg-[#FAF8F5] border border-[#5B7A68]/25 px-2 py-0.5 rounded-lg transition-colors focus:outline-none"
+                    >
+                      示例一键归类
+                    </button>
                   </div>
-                </div>
-              )}
 
-              {/* 聚类结果展示 */}
-              {!isClustering && uploadedPhotos.length > 0 && (
-                <div className="space-y-2.5 animate-fade-in">
-                  <div className="rounded-xl bg-[#EBF0EC]/80 border border-[#5B7A68]/20 px-3 py-2 flex items-center gap-2 text-[12px] text-[#3F5B4B] font-medium">
-                    <ScanFace className="w-4 h-4 text-[#5B7A68] shrink-0" />
-                    <span>已自动匹配到 5 位小朋友，自动筛除 1 张闭眼废片</span>
+                  {/* 小朋友快捷点选笔刷栏 */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {CLASS_STUDENTS.map((name) => {
+                      const count = uploadedPhotos.filter((p) => p.assignedTo === name).length;
+                      const active = activeBrush === name;
+                      return (
+                        <button
+                          key={name}
+                          type="button"
+                          onClick={() => setActiveBrush(name)}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-medium border transition-all focus:outline-none ${
+                            active
+                              ? 'bg-[#5B7A68] text-white border-[#5B7A68] shadow-sm'
+                              : 'bg-[#FAF8F5] text-[#555C55] border-[#E5E0D6] hover:bg-[#F2EEE6]'
+                          }`}
+                        >
+                          <span>{name}</span>
+                          {count > 0 && (
+                            <span
+                              className={`text-[10px] px-1 rounded-full ${
+                                active ? 'bg-white/25 text-white' : 'bg-[#EBF0EC] text-[#466151]'
+                              }`}
+                            >
+                              {count}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+
+                    <button
+                      type="button"
+                      onClick={() => setActiveBrush('__skip__')}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11.5px] font-medium border transition-all focus:outline-none ${
+                        activeBrush === '__skip__'
+                          ? 'bg-[#626962] text-white border-[#626962] shadow-sm'
+                          : 'bg-[#FAF8F5] text-[#7A817A] border-[#E5E0D6] hover:bg-[#F2EEE6]'
+                      }`}
+                    >
+                      <EyeOff className="w-3 h-3" />
+                      <span>跳过废片</span>
+                      {uploadedPhotos.filter((p) => p.assignedTo === '__skip__').length > 0 && (
+                        <span
+                          className={`text-[10px] px-1 rounded-full ${
+                            activeBrush === '__skip__'
+                              ? 'bg-white/25 text-white'
+                              : 'bg-[#ECEAE4] text-[#626962]'
+                          }`}
+                        >
+                          {uploadedPhotos.filter((p) => p.assignedTo === '__skip__').length}
+                        </span>
+                      )}
+                    </button>
                   </div>
 
+                  {/* 6 张可点击归属的照片网格 */}
                   <div className="grid grid-cols-3 gap-2">
                     {uploadedPhotos.map((photo) => {
-                      const isFiltered = photo.status === 'filtered';
+                      const isSkipped = photo.assignedTo === '__skip__';
+                      const isAssigned = Boolean(photo.assignedTo) && !isSkipped;
+                      const isCurrentBrush = photo.assignedTo === activeBrush;
+
                       return (
-                        <div
+                        <button
                           key={photo.id}
-                          className={`relative rounded-xl overflow-hidden aspect-square border ${
-                            isFiltered
-                              ? 'border-[#E0DBD1] opacity-60 grayscale'
-                              : 'border-[#E5E0D6]'
+                          type="button"
+                          onClick={() => handleAssignPhoto(photo.id)}
+                          className={`relative rounded-xl overflow-hidden aspect-square border-2 text-left transition-all active:scale-[0.97] focus:outline-none ${
+                            isSkipped
+                              ? 'border-[#D7D2C8] opacity-60 grayscale'
+                              : isCurrentBrush
+                              ? 'border-[#5B7A68] shadow-sm'
+                              : isAssigned
+                              ? 'border-[#5B7A68]/55'
+                              : 'border-[#EAE4DA] hover:border-[#C88A55]/60'
                           }`}
                         >
                           <MontessoriPhoto
@@ -358,29 +460,40 @@ export default function TeacherView({
                             alt={photo.area}
                             className="w-full h-full"
                           />
-                          {isFiltered ? (
+
+                          {isSkipped ? (
                             <div className="absolute inset-0 bg-[#2E322E]/55 flex flex-col items-center justify-center p-1 text-center text-white">
                               <EyeOff className="w-4 h-4 mb-1 text-[#F6D48B]" />
                               <span className="text-[9.5px] font-medium leading-tight">
-                                闭眼废片
+                                已跳过废片
                                 <br />
-                                已自动筛除
+                                点击可恢复
                               </span>
                             </div>
                           ) : (
                             <>
-                              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-black/65 to-transparent" />
-                              <div className="absolute left-1.5 right-1.5 bottom-1.5 flex items-center justify-between text-white">
-                                <span className="text-[10px] font-medium truncate">
-                                  {photo.childName}
+                              {/* 右上角归属选中标识 */}
+                              {isAssigned && (
+                                <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#5B7A68] text-white flex items-center justify-center shadow-sm">
+                                  <Check className="w-2.5 h-2.5" strokeWidth={3} />
                                 </span>
-                                <span className="text-[8.5px] bg-[#5B7A68]/90 px-1 rounded">
-                                  {photo.confidence}
-                                </span>
+                              )}
+
+                              <div className="absolute inset-x-0 bottom-0 h-11 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+                              <div className="absolute left-1.5 right-1.5 bottom-1.5 flex items-center justify-between gap-1">
+                                {isAssigned ? (
+                                  <span className="text-[10px] font-medium text-white bg-[#5B7A68]/92 px-1.5 py-0.5 rounded-md truncate">
+                                    {photo.assignedTo}
+                                  </span>
+                                ) : (
+                                  <span className="text-[9.5px] text-white/95 bg-black/45 px-1.5 py-0.5 rounded-md truncate">
+                                    点此归类
+                                  </span>
+                                )}
                               </div>
                             </>
                           )}
-                        </div>
+                        </button>
                       );
                     })}
                   </div>
@@ -398,11 +511,11 @@ export default function TeacherView({
               className="w-full py-3 px-4 rounded-2xl bg-[#5B7A68] hover:bg-[#4D6A59] active:scale-[0.99] text-white text-[13.5px] font-medium flex items-center justify-center gap-2 shadow-[0_8px_20px_-8px_rgba(91,122,104,0.55)] transition-all disabled:opacity-75"
             >
               <Sparkles className="w-4 h-4 text-[#E8C8A2]" />
-              <span>立即触发 AI 分拣与周报生成</span>
+              <span>立即生成本周蒙氏周报草稿</span>
             </button>
           </div>
 
-          {/* AI 分拣进度遮罩 */}
+          {/* AI 整理进度遮罩 */}
           {isGenerating && (
             <div className="absolute inset-0 z-30 bg-[#FAF8F5]/92 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-in">
               <div className="w-full bg-white rounded-3xl p-5 border border-[#E7E2D9] shadow-xl space-y-4">
@@ -412,16 +525,16 @@ export default function TeacherView({
                   </div>
                   <div>
                     <h4 className="text-[14.5px] font-semibold text-[#2E322E]">
-                      正在分拣本周蒙氏素材
+                      正在整理本周蒙氏观察草稿
                     </h4>
-                    <p className="text-[11.5px] text-[#8E948E]">预计 2 秒内完成草稿整理</p>
+                    <p className="text-[11.5px] text-[#8E948E]">通义千问辅助润色 · 预计 2 秒完成</p>
                   </div>
                 </div>
 
                 <div className="space-y-2 text-[12px]">
                   {[
                     { step: 1, text: '读取语音口语，提取蒙氏教具与专注行为' },
-                    { step: 2, text: '关联人脸聚类照片，隔离单人加密相册' },
+                    { step: 2, text: '按老师点选归属隔离单人加密相册' },
                     { step: 3, text: '排查班级重名歧义与本周漏提小朋友' }
                   ].map((s) => {
                     const done = genStep > s.step;
